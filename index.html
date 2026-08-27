@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHINADY — Chimène & Nadia</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#151515;background:#fff}
+.top{background:#080808;color:white;padding:9px 5%;font-size:12px;display:flex;justify-content:space-between}
+header{padding:18px 5%;display:flex;align-items:center;gap:25px;border-bottom:1px solid #eee}
+.logo{display:flex;align-items:center;gap:10px;min-width:220px}
+.cn{font:38px Georgia;color:#c99a25}
+.logo b{font:25px Georgia;letter-spacing:3px;display:block}
+.logo small{color:#c99a25;letter-spacing:2px}
+.search{display:flex;flex:1}
+.search input{flex:1;padding:14px;border:1px solid #ddd;border-radius:7px 0 0 7px}
+.search button{width:55px;border:0;background:#c99a25;color:white;border-radius:0 7px 7px 0;font-size:20px}
+.cartbtn{border:0;background:white;font-size:22px;cursor:pointer}
+nav{background:#080808;display:flex;padding:0 5%;overflow:auto}
+nav a{color:white;text-decoration:none;padding:17px 15px;font-size:12px;font-weight:bold;white-space:nowrap}
+nav a:first-child{background:#c99a25}
+
+.hero{
+background:linear-gradient(110deg,#090909,#202020);
+color:white;padding:70px 7%;min-height:430px
+}
+.gold{color:#c99a25;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:55px;line-height:.95;margin:12px 0}
+.hero h1 span{color:#c99a25}
+.hero p{max-width:520px;font-size:18px;line-height:1.5;color:#ddd}
+.btn{
+display:inline-block;background:#c99a25;color:white;
+padding:14px 20px;border-radius:5px;text-decoration:none;
+font-weight:bold;font-size:13px;margin-right:8px
+}
+.outline{background:transparent;border:1px solid #c99a25}
+
+.trust{
+display:flex;justify-content:center;gap:55px;
+padding:24px 5%;box-shadow:0 2px 12px #ddd
+}
+.trust b{display:block}
+.trust small{color:#666}
+
+.categories{
+padding:28px 5%;display:flex;justify-content:center;
+gap:10px;flex-wrap:wrap
+}
+.categories button{
+padding:11px 18px;border:1px solid #ddd;
+background:white;border-radius:25px;cursor:pointer
+}
+
+.products{padding:20px 5% 65px}
+.products h2{font-size:30px}
+.grid{
+display:grid;grid-template-columns:repeat(4,1fr);gap:18px
+}
+.card{
+border:1px solid #eee;border-radius:9px;
+overflow:hidden;position:relative
+}
+.pic{
+height:245px;background:linear-gradient(145deg,#eee,#d5d5d5);
+display:flex;align-items:center;justify-content:center;font-size:70px
+}
+.tag{
+position:absolute;top:10px;left:10px;
+background:#c99a25;color:white;padding:6px 8px;
+border-radius:4px;font-size:11px;font-weight:bold
+}
+.body{padding:15px}
+.body h3{font-size:15px}
+.price{color:#c99a25;font-weight:bold}
+.add{
+width:100%;margin-top:12px;padding:11px;
+background:#111;color:white;border:0;border-radius:5px;
+cursor:pointer
+}
+.add:hover{background:#c99a25}
+
+.about{
+background:#f6f6f6;padding:60px 10%;
+display:grid;grid-template-columns:1fr 1fr;
+gap:40px;line-height:1.7;color:#555
+}
+
+footer{
+background:#090909;color:#ddd;padding:45px 7%;
+display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px
+}
+footer a{color:#ddd;display:block;text-decoration:none;margin:8px 0}
+.footerlogo{font:28px Georgia;color:#c99a25}
+
+.drawer{
+position:fixed;right:-430px;top:0;width:420px;max-width:100%;
+height:100%;background:white;z-index:5;padding:25px;
+box-shadow:-5px 0 20px #0003;transition:.3s
+}
+.drawer.open{right:0}
+.drawerhead{display:flex;justify-content:space-between}
+.item{
+border-bottom:1px solid #eee;padding:13px 0;
+display:flex;justify-content:space-between
+}
+.total{
+display:flex;justify-content:space-between;
+font-size:20px;margin:25px 0
+}
+.checkout{
+width:100%;padding:15px;background:#c99a25;color:white;
+border:0;border-radius:5px;font-weight:bold
+}
+.overlay{
+display:none;position:fixed;inset:0;
+background:#0008;z-index:4
+}
+.overlay.open{display:block}
+
+.wa{
+position:fixed;right:20px;bottom:20px;
+background:#18a957;color:white;width:55px;height:55px;
+border-radius:50%;display:grid;place-items:center;
+text-decoration:none;font-size:25px
+}
+
+@media(max-width:800px){
+header{flex-wrap:wrap}
+.search{order:3;flex-basis:100%}
+.grid{grid-template-columns:repeat(2,1fr)}
+.trust{gap:15px;font-size:12px}
+.about,footer{grid-template-columns:1fr}
+.hero h1{font-size:42px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+<span>📍 Livraison à Goma et partout en RDC</span>
+<span>🚚 Livraison rapide 24–48h</span>
+<span>💳 USD / CDF</span>
+</div>
+
+<header>
+
+<a class="logo" href="#">
+<span class="cn">CN</span>
+<div>
+<b>CHINADY</b>
+<small>CHIMÈNE & NADIA</small>
+</div>
+</a>
+
+<div class="search">
+<input id="search" placeholder="Rechercher un produit...">
+<button onclick="searchProducts()">⌕</button>
+</div>
+
+<button class="cartbtn" onclick="openCart()">
+🛍️ <span id="count">0</span>
+</button>
+
+</header>
+
+<nav>
+<a href="#accueil">ACCUEIL</a>
+<a href="#produits">HOMMES</a>
+<a href="#produits">FEMMES</a>
+<a href="#produits">NOUVEAUTÉS</a>
+<a href="#produits">PROMOTIONS</a>
+<a href="#apropos">À PROPOS</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<section class="hero" id="accueil">
+
+<p class="gold">NOUVELLE COLLECTION</p>
+
+<h1>
+STYLE QUI<br>
+<span>DÉFINIT</span>
+</h1>
+
+<p>
+Des vêtements élégants et confortables pour hommes et femmes
+à Goma et partout en RDC.
+</p>
+
+<a class="btn" href="#produits">
+DÉCOUVRIR →
+</a>
+
+<a class="btn outline" href="#produits">
+VOIR LES OFFRES
+</a>
+
+</section>
+
+<div class="trust">
+
+<div>
+🚚 <b>Livraison</b>
+<small>Goma et RDC</small>
+</div>
+
+<div>
+🛡️ <b>Paiement</b>
+<small>À la livraison / Mobile Money</small>
+</div>
+
+<div>
+↻ <b>Échanges</b>
+<small>Sous 7 jours</small>
+</div>
+
+</div>
+
+<div class="categories">
+
+<button onclick="category('Tous')">Tout</button>
+<button onclick="category('Hommes')">👔 Hommes</button>
+<button onclick="category('Femmes')">👗 Femmes</button>
+<button onclick="category('Chemises')">Chemises</button>
+<button onclick="category('Robes')">Robes</button>
+<button onclick="category('Pantalons')">Pantalons</button>
+<button onclick="category('Ensembles')">Ensembles</button>
+
+</div>
+
+<section class="products" id="produits">
+
+<p class="gold">CHINADY</p>
+<h2>NOS PRODUITS</h2>
+
+<div class="grid" id="grid"></div>
+
+</section>
+
+<section class="about" id="apropos">
+
+<div>
+<p class="gold">NOTRE HISTOIRE</p>
+<h2>La mode, à votre portée.</h2>
+</div>
+
+<p>
+CHINADY est une boutique de vêtements homme et femme
+pensée pour les clients de Goma et de toute la RDC.
+Notre objectif est de proposer des vêtements modernes,
+portables au quotidien, avec style et simplicité.
+</p>
+
+</section>
+
+<footer id="contact">
+
+<div>
+<div class="footerlogo">CHINADY</div>
+<p>
+Chimène & Nadia — Boutique de vêtements<br>
+N/K Goma, RDC.
+</p>
+</div>
+
+<div>
+<h3>LIENS</h3>
+<a href="#accueil">Accueil</a>
+<a href="#produits">Produits</a>
+<a href="#apropos">À propos</a>
+</div>
+
+<div>
+<h3>CONTACT</h3>
+<p>📍 N/K Goma, RDC</p>
+<p>📱 WhatsApp : à configurer</p>
+</div>
+
+</footer>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<div class="drawer" id="drawer">
+
+<div class="drawerhead">
+<h2>Mon panier</h2>
+<button onclick="closeCart()">✕</button>
+</div>
+
+<div id="items"></div>
+
+<div class="total">
+<span>Total</span>
+<b id="total">$0 / FC 0</b>
+</div>
+
+<button class="checkout" onclick="order()">
+COMMANDER SUR WHATSAPP
+</button>
+
+</div>
+
+<a class="wa" href="#" onclick="order();return false">◔</a>
+
+<script>
+
+const products=[
+
+["Chemise Luxe Noir","Hommes","Chemises",25,62500,"👔","NOUVEAU"],
+
+["Robe Élégante Rouge","Femmes","Robes",25.5,63750,"👗","-15%"],
+
+["Pantalon Cargo Noir","Hommes","Pantalons",28,70000,"👖","NOUVEAU"],
+
+["Robe Moulante Verte","Femmes","Robes",22.5,56250,"👗","-10%"],
+
+["Ensemble Classy Beige","Hommes","Ensembles",45,112500,"🧥","NOUVEAU"],
+
+["T-shirt Premium Blanc","Hommes","T-Shirts",18,45000,"👕","NOUVEAU"],
+
+["Jean Femme Bleu","Femmes","Pantalons",30,75000,"👖",""],
+
+["Ensemble Femme Chic","Femmes","Ensembles",40,100000,"👚","NOUVEAU"]
+
+];
+
+let cart=[];
+
+function render(list=products){
+
+document.getElementById("grid").innerHTML=list.map(p=>`
+
+<article class="card">
+
+<span class="tag">${p[6]||"CHINADY"}</span>
+
+<div class="pic">${p[5]}</div>
+
+<div class="body">
+
+<h3>${p[0]}</h3>
+
+<span class="price">
+$${p[3]} · FC ${p[4].toLocaleString()}
+</span>
+
+<button class="add" onclick="add('${p[0]}')">
+AJOUTER AU PANIER
+</button>
+
+</div>
+
+</article>
+
+`).join("");
+
+}
+
+function add(name){
+
+const p=products.find(x=>x[0]===name);
+
+cart.push(p);
+
+update();
+
+openCart();
+
+}
+
+function update(){
+
+document.getElementById("count").textContent=cart.length;
+
+document.getElementById("items").innerHTML=
+
+cart.length ?
+
+cart.map((p,i)=>`
+
+<div class="item">
+
+<span>
+${p[0]}<br>
+<small>$${p[3]} · FC ${p[4].toLocaleString()}</small>
+</span>
+
+<button onclick="removeItem(${i})">✕</button>
+
+</div>
+
+`).join("")
+
+:
+
+"<p>Votre panier est vide.</p>";
+
+let usd=cart.reduce((a,p)=>a+p[3],0);
+
+let fc=cart.reduce((a,p)=>a+p[4],0);
+
+document.getElementById("total").textContent=
+`$${usd.toFixed(2)} / FC ${fc.toLocaleString()}`;
+
+}
+
+function removeItem(i){
+
+cart.splice(i,1);
+
+update();
+
+}
+
+function openCart(){
+
+document.getElementById("drawer").classList.add("open");
+
+document.getElementById("overlay").classList.add("open");
+
+}
+
+function closeCart(){
+
+document.getElementById("drawer").classList.remove("open");
+
+document.getElementById("overlay").classList.remove("open");
+
+}
+
+function category(c){
+
+render(
+
+c==="Tous"
+
+? products
+
+: products.filter(p=>p[1]===c||p[2]===c)
+
+);
+
+document.getElementById("produits").scrollIntoView();
+
+}
+
+function searchProducts(){
+
+let q=document.getElementById("search").value.toLowerCase();
+
+render(
+
+products.filter(p=>
+p.join(" ").toLowerCase().includes(q)
+)
+
+);
+
+document.getElementById("produits").scrollIntoView();
+
+}
+
+function order(){
+
+if(!cart.length){
+
+alert("Votre panier est vide.");
+
+return;
+
+}
+
+alert(
+"Le numéro WhatsApp officiel de CHINADY doit encore être ajouté."
+);
+
+}
+
+render();
+
+update();
+
+</script>
+
+</body>
+</html>
